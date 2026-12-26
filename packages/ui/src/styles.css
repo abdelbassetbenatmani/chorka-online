@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Apps do not scan node_modules, so point Tailwind at this package's classes. */
+@source "./";
+
+/* Dyes of an Algerian rug. Each one keeps a single meaning in every app. */
+@theme static {
+  --color-paper: #ffffff;
+  --color-raised: #f3f1ee;
+  --color-line: rgb(28 22 19 / 0.16);
+
+  --color-ink: #1c1613; /* the loom: text and dark grounds */
+  --color-ink-soft: #57504b;
+  --color-wool: #f4efe6; /* light text on dark grounds */
+
+  --color-saffron: #f2a71b; /* your money */
+  --color-pine: #17714a; /* profit */
+  --color-madder: #b32d1c; /* loss */
+}
+
+/* Corners cut in steps, like a motif built from knots. */
+@utility stepped {
+  --s: 4px;
+  clip-path: polygon(
+    0 calc(2 * var(--s)),
+    var(--s) calc(2 * var(--s)),
+    var(--s) var(--s),
+    calc(2 * var(--s)) var(--s),
+    calc(2 * var(--s)) 0,
+    calc(100% - 2 * var(--s)) 0,
+    calc(100% - 2 * var(--s)) var(--s),
+    calc(100% - var(--s)) var(--s),
+    calc(100% - var(--s)) calc(2 * var(--s)),
+    100% calc(2 * var(--s)),
+    100% calc(100% - 2 * var(--s)),
+    calc(100% - var(--s)) calc(100% - 2 * var(--s)),
+    calc(100% - var(--s)) calc(100% - var(--s)),
+    calc(100% - 2 * var(--s)) calc(100% - var(--s)),
+    calc(100% - 2 * var(--s)) 100%,
+    calc(2 * var(--s)) 100%,
+    calc(2 * var(--s)) calc(100% - var(--s)),
+    var(--s) calc(100% - var(--s)),
+    var(--s) calc(100% - 2 * var(--s)),
+    0 calc(100% - 2 * var(--s))
+  );
+}

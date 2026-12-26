@@ -1,0 +1,15 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# One version for the whole repo. Use it in a package.json with "catalog:".
+catalog:
+  "@tailwindcss/postcss": ^4.3.5
+  "@types/node": ^24.0.0
+  "@types/react": ^19.3.4
+  next: ^16.5.3
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  tailwindcss: ^4.3.5
+  # The NestJS CLI and @astrojs/check do not support TypeScript 7 yet.
+  typescript: ~6.0.2

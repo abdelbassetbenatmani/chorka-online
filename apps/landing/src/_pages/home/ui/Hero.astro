@@ -1,0 +1,188 @@
+---
+import { buttonStyles } from "@chorka/ui/button";
+import ReloadIcon from "pixelarticons/svg/reload-sharp.svg";
+import { LOCALES, type Locale } from "@/shared/i18n";
+import type { Content } from "../config/content";
+import { average, exampleYear, FIRST_SEED } from "../config/example-year";
+import { wovenHeight } from "../lib/weave";
+import { yearRug } from "../lib/rug";
+
+interface Props {
+  locale: Locale;
+  t: Content;
+}
+const { locale, t } = Astro.props;
+const { rug } = t.hero;
+const year = exampleYear(FIRST_SEED);
+const size = yearRug(year);
+const losing = year.filter((month) => average(month) < 0).length;
+
+const legend = [
+  ["#23935f", rug.profit],
+  ["#d23c27", rug.loss],
+  ["#f4efe6", rug.flat],
+] as const;
+---
+
+<section class="bg-saffron">
+  <div
+    class="mx-auto grid max-w-[84rem] gap-x-16 gap-y-12 px-5 pt-28 pb-14 md:px-10 lg:min-h-svh lg:grid-cols-[minmax(0,1fr)_minmax(0,40rem)] lg:items-center"
+  >
+    <div>
+      <h1 class="display text-[clamp(2.5rem,1.2rem+3.2vw,4.25rem)]">
+        {
+          t.hero.title.split(" ").map((word, index) => (
+            <>
+              <span class="word">
+                <span style={`--i: ${index}`}>{word}</span>
+              </span>{" "}
+            </>
+          ))
+        }
+      </h1>
+      <p class="mt-6 max-w-[34rem] text-lg md:text-xl">{t.hero.text}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a href="#simulator" class={buttonStyles()}>{t.hero.estimate}</a>
+        <a
+          href="#how"
+          class="py-2 font-semibold underline decoration-2 underline-offset-8 transition-[text-underline-offset] duration-150 hover:underline-offset-4"
+        >
+          {t.nav.how}
+        </a>
+      </div>
+    </div>
+
+    <div
+      id="rug"
+      data-locale={LOCALES[locale].intl}
+      data-store={rug.store}
+      data-hint={rug.hint}
+      data-seed={FIRST_SEED}
+    >
+      <div class="relative">
+        <canvas
+          role="img"
+          aria-label={rug.label}
+          class="block w-full"
+          style={`aspect-ratio: ${size.width} / ${wovenHeight(size)}`}></canvas>
+        <div id="cell" hidden class="pointer-events-none absolute border-3 border-white"></div>
+      </div>
+
+      <p id="readout" class="mt-3 min-h-7 font-semibold tabular-nums">{rug.hint}</p>
+      <div class="mt-1 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <ul class="flex flex-wrap gap-x-5 text-sm">
+          {
+            legend.map(([color, label]) => (
+              <li class="flex items-center gap-2">
+                <span class="size-3 border border-ink" style={`background: ${color}`} />
+                {label}
+              </li>
+            ))
+          }
+        </ul>
+        <button
+          id="again"
+          type="button"
+          class="flex min-h-11 cursor-pointer items-center gap-2 font-semibold underline decoration-2 underline-offset-8 transition-[text-underline-offset] duration-150 hover:underline-offset-4"
+        >
+          <ReloadIcon width={20} height={20} aria-hidden="true" />
+          {rug.another}
+        </button>
+      </div>
+      <p class="text-sm">
+        {rug.example}. {rug.losingMonths}{" "}
+        <bdi dir="ltr" id="losing" class="tabular-nums">{losing} / 12</bdi>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .word {
+    display: inline-block;
+    overflow: hidden;
+    /* Room for Arabic marks and descenders inside the clipped box. */
+    padding-block: 0.2em;
+    margin-block: -0.2em;
+    vertical-align: top;
+  }
+  .word > span {
+    display: inline-block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .word > span {
+      animation: lift 900ms var(--ease-settle) calc(150ms + var(--i) * 90ms) backwards;
+    }
+  }
+
+  @keyframes lift {
+    from {
+      transform: translateY(130%);
+    }
+  }
+</style>
+
+<script>
+  import { average, exampleYear, MONTH_COUNT, STORE_COUNT } from "../config/example-year";
+  import { BAND, BORDER, CELL_HEIGHT, CELL_WIDTH, yearRug } from "../lib/rug";
+  import { weave, wovenHeight } from "../lib/weave";
+
+  const root = document.querySelector<HTMLElement>("#rug")!;
+  const canvas = root.querySelector("canvas")!;
+  const cell = root.querySelector<HTMLElement>("#cell")!;
+  const readout = root.querySelector<HTMLElement>("#readout")!;
+  const { locale, store, hint, seed } = root.dataset;
+
+  const percent = new Intl.NumberFormat(locale, {
+    style: "percent",
+    minimumFractionDigits: 1,
+    signDisplay: "exceptZero",
+  });
+  const monthName = new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" });
+  const rtl = document.documentElement.dir === "rtl";
+
+  let currentSeed = Number(seed);
+  let year = exampleYear(currentSeed);
+  let rug = yearRug(year);
+  let stop = weave(canvas, rug);
+
+  root.querySelector("#again")!.addEventListener("click", () => {
+    stop();
+    clear();
+    year = exampleYear(++currentSeed);
+    rug = yearRug(year);
+    stop = weave(canvas, rug);
+    root.querySelector("#losing")!.textContent =
+      `${year.filter((month) => average(month) < 0).length} / ${MONTH_COUNT}`;
+  });
+
+  function clear() {
+    cell.hidden = true;
+    readout.textContent = hint!;
+  }
+
+  canvas.addEventListener("pointerleave", clear);
+  canvas.addEventListener("pointermove", (event) => {
+    const box = canvas.getBoundingClientRect();
+    const knot = box.width / rug.width;
+    const column = Math.floor(((event.clientX - box.left) / knot - BORDER - BAND) / CELL_WIDTH);
+    const month = Math.floor(((event.clientY - box.top) / knot - BORDER) / CELL_HEIGHT);
+    if (column < 0 || column >= STORE_COUNT || month < 0 || month >= MONTH_COUNT) return clear();
+
+    cell.hidden = false;
+    cell.style.width = `${(CELL_WIDTH / rug.width) * 100}%`;
+    cell.style.height = `${(CELL_HEIGHT / wovenHeight(rug)) * 100}%`;
+    cell.style.left = `${((BORDER + BAND + column * CELL_WIDTH) / rug.width) * 100}%`;
+    cell.style.top = `${((BORDER + month * CELL_HEIGHT) / wovenHeight(rug)) * 100}%`;
+
+    const result = document.createElement("bdi");
+    result.dir = "ltr";
+    result.textContent = percent.format(year[month]![column]! / 100);
+    const number = rtl ? STORE_COUNT - column : column + 1;
+    readout.replaceChildren(
+      `${store} ${number} · ${monthName.format(Date.UTC(2026, month))} · `,
+      result,
+    );
+  });
+</script>

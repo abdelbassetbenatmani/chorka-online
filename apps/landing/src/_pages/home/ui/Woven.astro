@@ -1,0 +1,31 @@
+---
+import type { Rug } from "../lib/rug";
+
+interface Props {
+  rug: Rug;
+  class?: string;
+}
+const { rug, class: className } = Astro.props;
+
+// One path per color, with neighbouring knots of a row joined into one run.
+const paths = new Map<string, string>();
+for (let y = 0; y < rug.height; y++) {
+  for (let x = 0; x < rug.width; ) {
+    const color = rug.colorAt(x, y);
+    let end = x + 1;
+    while (end < rug.width && rug.colorAt(end, y) === color) end++;
+    paths.set(color, `${paths.get(color) ?? ""}M${x} ${y}h${end - x}v1H${x}z`);
+    x = end;
+  }
+}
+---
+
+<svg viewBox={`0 0 ${rug.width} ${rug.height}`} aria-hidden="true" class:list={["block h-auto", className]}>
+  <defs>
+    <pattern id="knot" width="1" height="1" patternUnits="userSpaceOnUse">
+      <path d="M0 .85h1V1H0zM.85 0H1v1H.85z"></path>
+    </pattern>
+  </defs>
+  {[...paths].map(([color, d]) => <path d={d} fill={color} shape-rendering="crispEdges" />)}
+  <rect width={rug.width} height={rug.height} fill="url(#knot)" opacity="0.3"></rect>
+</svg>

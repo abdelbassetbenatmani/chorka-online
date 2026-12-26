@@ -1,0 +1,16 @@
+---
+import { BaseLayout } from "@/_app/layouts";
+import { CONTENT, HomePage } from "@/_pages/home";
+import { LOCALE_CODES } from "@/shared/i18n";
+
+export function getStaticPaths() {
+  return LOCALE_CODES.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props;
+const { title, description } = CONTENT[locale].meta;
+---
+
+<BaseLayout locale={locale} title={title} description={description}>
+  <HomePage locale={locale} />
+</BaseLayout>

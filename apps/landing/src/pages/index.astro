@@ -1,0 +1,20 @@
+---
+import { LOCALE_CODES } from "@/shared/i18n";
+---
+
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chorka</title>
+    <meta name="robots" content="noindex" />
+    <noscript><meta http-equiv="refresh" content="0;url=/ar/" /></noscript>
+    <script is:inline define:vars={{ codes: LOCALE_CODES }}>
+      const preferred = navigator.languages.map((tag) => tag.slice(0, 2));
+      location.replace(`/${preferred.find((code) => codes.includes(code)) ?? "ar"}/`);
+    </script>
+  </head>
+  <body>
+    <a href="/ar/">Chorka</a>
+  </body>
+</html>

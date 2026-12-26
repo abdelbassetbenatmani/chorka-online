@@ -1,0 +1,66 @@
+---
+import { formatDzd, INVESTOR_LEVELS } from "@chorka/core";
+import BellIcon from "pixelarticons/svg/bell-sharp.svg";
+import CalendarIcon from "pixelarticons/svg/calendar-sharp.svg";
+import FileIcon from "pixelarticons/svg/file-text-sharp.svg";
+import UsersIcon from "pixelarticons/svg/users-sharp.svg";
+import { LOCALES, type Locale } from "@/shared/i18n";
+import type { Content } from "../config/content";
+import { moneyRug } from "../lib/rug";
+import Woven from "./Woven.astro";
+
+interface Props {
+  locale: Locale;
+  t: Content["levels"];
+}
+const { locale, t } = Astro.props;
+const { intl } = LOCALES[locale];
+
+// More money, more cloth.
+const cloth = { Basic: 1, Active: 2, Premium: 4 };
+
+const levels = INVESTOR_LEVELS.map(({ name, minimum }, i) => {
+  const next = INVESTOR_LEVELS[i + 1];
+  const { reports, withdrawal, extra } = t.benefits[name];
+  return {
+    name: t.names[name],
+    rug: moneyRug(9, cloth[name]),
+    from: formatDzd(minimum, intl),
+    to: next && formatDzd(next.minimum - 100, intl),
+    benefits: [
+      { icon: FileIcon, text: reports },
+      { icon: CalendarIcon, text: withdrawal },
+      { icon: name === "Premium" ? UsersIcon : BellIcon, text: extra },
+    ].filter(({ text }) => text),
+  };
+});
+---
+
+<section id="levels" class="mx-auto max-w-[84rem] px-5 py-24 md:px-10 lg:py-36">
+  <h2 data-reveal="rise" class="display max-w-[18ch] text-4xl md:text-6xl">{t.title}</h2>
+  <ul class="mt-12 grid gap-14 md:grid-cols-3 md:grid-rows-[auto_auto] md:gap-x-8 md:gap-y-0 lg:gap-x-14">
+    {
+      levels.map(({ name, rug, from, to, benefits }) => (
+        <li class="md:row-span-2 md:grid md:grid-rows-subgrid">
+          <div class="self-end" data-reveal="weave">
+            <Woven rug={rug} class="w-full" />
+          </div>
+          <div class="pt-6">
+            <h3 class="display text-3xl">{name}</h3>
+            <p class="mt-1 text-lg tabular-nums">
+              <bdi>{from}</bdi> {to ? <>– <bdi>{to}</bdi></> : t.andMore}
+            </p>
+            <ul class="mt-5 space-y-3">
+              {benefits.map(({ icon: Icon, text }) => (
+                <li class="flex items-start gap-3">
+                  <Icon width={24} height={24} aria-hidden="true" class="shrink-0" />
+                  {text}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

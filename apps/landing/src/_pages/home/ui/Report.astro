@@ -1,0 +1,84 @@
+---
+import { LOCALES, type Locale } from "@/shared/i18n";
+import type { Content } from "../config/content";
+import { REPORT_ROWS } from "../config/example-year";
+
+interface Props {
+  locale: Locale;
+  t: Content;
+}
+const { locale, t } = Astro.props;
+
+const number = new Intl.NumberFormat(LOCALES[locale].intl);
+const signed = new Intl.NumberFormat(LOCALES[locale].intl, { signDisplay: "exceptZero" });
+const rows = REPORT_ROWS.map((row) => ({ ...row, result: row.revenue - row.expenses }));
+const sum = (key: "revenue" | "expenses" | "result") => rows.reduce((total, row) => total + row[key], 0);
+const cell = "py-4 ps-3 text-end tabular-nums sm:ps-6";
+---
+
+<section id="reports" class="mx-auto max-w-[84rem] px-5 py-24 md:px-10 lg:py-36">
+  <div data-reveal="rise" class="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16">
+    <h2 class="display text-4xl md:text-6xl">{t.report.title}</h2>
+    <p class="max-w-[34rem] text-lg md:text-xl">{t.report.text}</p>
+  </div>
+
+  <table data-reveal="rows" class="mt-12 w-full text-[13px] sm:text-lg lg:mt-20">
+    <caption class="caption-bottom pt-4 text-start text-sm text-ink-soft">{t.report.caption}</caption>
+    <thead>
+      <tr class="border-b-3 border-ink text-ink-soft">
+        <th scope="col" class="py-3 text-start font-normal">{t.report.store}</th>
+        <th scope="col" class:list={[cell, "font-normal"]}>{t.report.revenue}</th>
+        <th scope="col" class:list={[cell, "font-normal"]}>{t.report.expenses}</th>
+        <th scope="col" class:list={[cell, "font-normal"]}>{t.report.result}</th>
+        <td class="hidden w-2/5 lg:table-cell"></td>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row, index) => (
+          <tr class="border-b border-line">
+            <th scope="row" class="py-4 text-start font-semibold">
+              <span class="tabular-nums">{row.number}</span>
+              <span class="ms-2 hidden font-normal sm:inline">{t.sectors[row.sector]}</span>
+            </th>
+            <td class={cell}>{number.format(row.revenue / 100)}</td>
+            <td class={cell}>{number.format(row.expenses / 100)}</td>
+            <td class:list={[cell, "font-semibold", row.result < 0 ? "text-madder" : "text-pine"]}>
+              <bdi dir="ltr">{signed.format(row.result / 100)}</bdi>
+            </td>
+            <td class="hidden ps-10 lg:table-cell" aria-hidden="true">
+              <div
+                class:list={["bar h-6", row.result < 0 ? "bg-madder" : "bg-pine"]}
+                style={`--i: ${index}; width: ${Math.abs(row.result) / 80_000}%`}
+              />
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+    <tfoot>
+      <tr class="border-t-3 border-ink font-semibold">
+        <th scope="row" class="py-4 text-start">{t.report.total}</th>
+        <td class={cell}>{number.format(sum("revenue") / 100)}</td>
+        <td class={cell}>{number.format(sum("expenses") / 100)}</td>
+        <td class:list={[cell, "text-pine"]}><bdi dir="ltr">{signed.format(sum("result") / 100)}</bdi></td>
+        <td class="hidden lg:table-cell"></td>
+      </tr>
+    </tfoot>
+  </table>
+</section>
+
+<style>
+  .bar {
+    transform-origin: left;
+    transition: transform 900ms var(--ease-settle) calc(var(--i) * 120ms);
+  }
+  :global([dir="rtl"]) .bar {
+    transform-origin: right;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) [data-reveal]:not([data-seen]) .bar {
+      transform: scaleX(0);
+    }
+  }
+</style>

@@ -1,0 +1,134 @@
+@import "@chorka/ui/styles.css";
+
+@theme inline {
+  --font-sans: var(--font-plex);
+  --font-logo: var(--font-kufam);
+}
+
+@theme {
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+.display {
+  font-family: var(--font-changa);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Joined Arabic letters break with tracking, and their marks need more height. */
+:lang(ar) .display {
+  font-family: var(--font-kufam);
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+:lang(ar) p,
+:lang(ar) li {
+  line-height: 1.8;
+}
+
+/* Hidden only when JavaScript is there to reveal it again. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal="rise"] {
+    transition:
+      opacity 700ms var(--ease-settle),
+      transform 700ms var(--ease-settle);
+  }
+  .js [data-reveal="rise"]:not([data-seen]) {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  /* Clip the child: a clipped target would never count as visible. */
+  .js [data-reveal="weave"] > * {
+    transition: clip-path 1400ms var(--ease-settle);
+    clip-path: inset(0);
+  }
+  .js [data-reveal="weave"]:not([data-seen]) > * {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Range input as a warp thread with a stepped shuttle. */
+.loom {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  cursor: pointer;
+  background: linear-gradient(var(--color-ink), var(--color-ink)) center / 100%
+    4px no-repeat;
+}
+.loom::-webkit-slider-thumb {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  background: var(--color-ink);
+  clip-path: polygon(
+    38% 0,
+    62% 0,
+    62% 19%,
+    81% 19%,
+    81% 38%,
+    100% 38%,
+    100% 62%,
+    81% 62%,
+    81% 81%,
+    62% 81%,
+    62% 100%,
+    38% 100%,
+    38% 81%,
+    19% 81%,
+    19% 62%,
+    0 62%,
+    0 38%,
+    19% 38%,
+    19% 19%,
+    38% 19%
+  );
+}
+.loom::-moz-range-thumb {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-ink);
+  clip-path: polygon(
+    38% 0,
+    62% 0,
+    62% 19%,
+    81% 19%,
+    81% 38%,
+    100% 38%,
+    100% 62%,
+    81% 62%,
+    81% 81%,
+    62% 81%,
+    62% 100%,
+    38% 100%,
+    38% 81%,
+    19% 81%,
+    19% 62%,
+    0 62%,
+    0 38%,
+    19% 38%,
+    19% 19%,
+    38% 19%
+  );
+}
+.loom:focus-visible {
+  outline: 3px solid var(--color-ink);
+}

@@ -1,0 +1,194 @@
+---
+import { buttonStyles } from "@chorka/ui/button";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import CloseIcon from "pixelarticons/svg/close.svg";
+import MenuIcon from "pixelarticons/svg/menu.svg";
+import { APP_URL } from "@/shared/config";
+import { LOCALE_CODES, LOCALES, type Locale } from "@/shared/i18n";
+import type { Content } from "../config/content";
+import Mark from "./Mark.astro";
+
+interface Props {
+  locale: Locale;
+  t: Content["nav"];
+}
+const { locale, t } = Astro.props;
+
+const links = [
+  ["#how", t.how],
+  ["#simulator", t.simulator],
+  ["#levels", t.levels],
+] as const;
+const menuLinks = [...links, ["#reports", t.reports], ["#questions", t.questions]] as const;
+const short = { ar: "ع", fr: "Fr", en: "En" };
+---
+
+<header id="top" class="fixed inset-x-0 top-0 z-10">
+  <div class="mx-auto flex h-18 max-w-[84rem] items-center gap-4 px-5 md:px-10">
+    <a href={getRelativeLocaleUrl(locale)} class="me-auto flex items-center gap-2.5">
+      <Mark />
+      <span dir="ltr" class="font-logo text-[1.75rem] leading-none font-semibold">Chorka</span>
+    </a>
+
+    <nav class="hidden items-center gap-8 pe-4 font-semibold lg:flex">
+      {
+        links.map(([href, label]) => (
+          <a href={href} class="link">
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <nav aria-label={t.language} class="hidden sm:flex">
+      {
+        LOCALE_CODES.map((code) => (
+          <a
+            href={getRelativeLocaleUrl(code)}
+            lang={code}
+            hreflang={code}
+            aria-label={LOCALES[code].name}
+            aria-current={code === locale ? "true" : undefined}
+            class="flex size-11 items-center justify-center font-semibold aria-[current]:bg-ink aria-[current]:text-white"
+          >
+            {short[code]}
+          </a>
+        ))
+      }
+    </nav>
+    <a href={APP_URL} class:list={[buttonStyles(), "max-sm:hidden"]}>{t.openAccount}</a>
+    <button
+      type="button"
+      popovertarget="menu"
+      aria-label={t.menu}
+      class="flex size-11 cursor-pointer items-center justify-center lg:hidden"
+    >
+      <MenuIcon width={28} height={28} aria-hidden="true" />
+    </button>
+  </div>
+  <div class="strip" aria-hidden="true"></div>
+</header>
+
+<div id="menu" popover class="menu bg-ink text-wool">
+  <div class="flex min-h-full flex-col px-5 py-4 md:px-10">
+    <button
+      type="button"
+      popovertarget="menu"
+      popovertargetaction="hide"
+      aria-label={t.close}
+      class="ms-auto flex size-11 cursor-pointer items-center justify-center"
+    >
+      <CloseIcon width={28} height={28} aria-hidden="true" />
+    </button>
+    <nav class="my-6 flex flex-col">
+      {
+        menuLinks.map(([href, label]) => (
+          <a href={href} class="display border-b border-wool/20 py-3 text-3xl">
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+    <nav aria-label={t.language} class="mb-6 flex gap-6">
+      {
+        LOCALE_CODES.map((code) => (
+          <a
+            href={getRelativeLocaleUrl(code)}
+            lang={code}
+            hreflang={code}
+            aria-current={code === locale ? "true" : undefined}
+            class="flex min-h-11 items-center aria-[current]:font-semibold aria-[current]:text-saffron"
+          >
+            {LOCALES[code].name}
+          </a>
+        ))
+      }
+    </nav>
+    <a href={APP_URL} class:list={[buttonStyles("accent"), "mt-auto"]}>{t.openAccount}</a>
+  </div>
+</div>
+
+<style>
+  header {
+    transition:
+      transform 350ms var(--ease-settle),
+      background-color 200ms;
+  }
+  header[data-solid] {
+    background: var(--color-paper);
+  }
+  header[data-away]:not(:focus-within) {
+    background: transparent;
+    transform: translateY(calc(-100% + 8px));
+  }
+
+  /* Woven edge: it grows with the reading position and stays visible when the bar hides. */
+  .strip {
+    height: 8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 4' shape-rendering='crispEdges'%3E%3Cpath fill='%231c1613' d='M0 0h8v4H0z'/%3E%3Cpath fill='%23f2a71b' d='M0 3h1v1H0zM1 2h1v1H1zM2 1h1v1H2zM3 0h2v1H3zM5 1h1v1H5zM6 2h1v1H6zM7 3h1v1H7z'/%3E%3C/svg%3E")
+      0 0 / 16px 8px;
+    clip-path: inset(0 calc(100% - var(--page, 0) * 100%) 0 0);
+  }
+  :global([dir="rtl"]) .strip {
+    clip-path: inset(0 0 0 calc(100% - var(--page, 0) * 100%));
+  }
+
+  .link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat;
+    padding-block: 0.5rem;
+    transition: background-size 250ms var(--ease-settle);
+  }
+  :global([dir="rtl"]) .link {
+    background-position: 100% 100%;
+  }
+  .link:hover {
+    background-size: 100% 3px;
+  }
+
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    transition:
+      clip-path 400ms var(--ease-settle),
+      display 400ms allow-discrete,
+      overlay 400ms allow-discrete;
+    clip-path: inset(0 0 100% 0);
+  }
+  .menu:popover-open {
+    clip-path: inset(0);
+  }
+  @starting-style {
+    .menu:popover-open {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu,
+    header {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { onScroll } from "../lib/scroll";
+
+  const header = document.querySelector<HTMLElement>("#top")!;
+  const menu = document.querySelector<HTMLElement>("#menu")!;
+  menu.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a")) menu.hidePopover();
+  });
+
+  let last = scrollY;
+  onScroll(() => {
+    const total = document.documentElement.scrollHeight - innerHeight;
+    header.style.setProperty("--page", String(scrollY / total));
+    header.toggleAttribute("data-solid", scrollY > 40);
+    if (Math.abs(scrollY - last) < 6) return;
+    header.toggleAttribute("data-away", scrollY > last && scrollY > 200);
+    last = scrollY;
+  });
+</script>

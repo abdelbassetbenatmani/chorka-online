@@ -1,0 +1,29 @@
+{
+  "name": "landing",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "start": "astro preview --port 4321",
+    "check-types": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.11",
+    "@chorka/core": "workspace:*",
+    "@chorka/ui": "workspace:*",
+    "astro": "^7.5.3",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@chorka/tsconfig": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "catalog:",
+    "pixelarticons": "^2.4.2",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}

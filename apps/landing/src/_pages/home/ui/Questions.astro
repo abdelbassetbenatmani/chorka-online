@@ -1,0 +1,49 @@
+---
+import ChevronIcon from "pixelarticons/svg/chevron-down.svg";
+import type { Content } from "../config/content";
+
+interface Props {
+  t: Content["faq"];
+}
+const { t } = Astro.props;
+---
+
+<section id="questions" class="mx-auto max-w-[84rem] px-5 py-24 md:px-10 lg:py-36">
+  <h2 data-reveal="rise" class="display text-4xl md:text-6xl">{t.title}</h2>
+  <div class="mt-12 border-t-3 border-ink">
+    {
+      t.items.map(({ question, answer }) => (
+        <details class="group border-b border-line">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-6 text-xl font-semibold md:text-2xl [&::-webkit-details-marker]:hidden">
+            {question}
+            <ChevronIcon
+              width={28}
+              height={28}
+              aria-hidden="true"
+              class="shrink-0 transition-transform duration-200 group-open:rotate-180"
+            />
+          </summary>
+          <p class="max-w-[42rem] pb-8 text-lg">{answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  details {
+    interpolate-size: allow-keywords;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 300ms var(--ease-settle),
+        content-visibility 300ms allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+</style>

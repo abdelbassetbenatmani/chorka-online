@@ -1,0 +1,59 @@
+---
+import { buttonStyles } from "@chorka/ui/button";
+import { APP_URL } from "@/shared/config";
+import { LOCALES, type Locale } from "@/shared/i18n";
+import { CONTENT } from "../config/content";
+import Header from "./Header.astro";
+import Hero from "./Hero.astro";
+import Levels from "./Levels.astro";
+import Questions from "./Questions.astro";
+import Report from "./Report.astro";
+import Risk from "./Risk.astro";
+import { Simulator } from "./Simulator";
+import Threads from "./Threads.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = CONTENT[locale];
+---
+
+<Header locale={locale} t={t.nav} />
+
+<main>
+  <Hero locale={locale} t={t} />
+  <Threads t={t.how} />
+  <Report locale={locale} t={t} />
+
+  <section id="simulator" class="bg-saffron">
+    <div class="mx-auto max-w-[84rem] px-5 py-24 md:px-10 lg:py-32">
+      <h2 data-reveal="rise" class="display text-4xl md:text-6xl">{t.simulator.title}</h2>
+      <p class="mt-4 text-lg md:text-xl">{t.simulator.text}</p>
+      <Simulator client:visible intl={LOCALES[locale].intl} t={t.simulator} levelNames={t.levels.names} />
+      <p class="mt-10">{t.simulator.note}</p>
+    </div>
+  </section>
+
+  <Levels locale={locale} t={t.levels} />
+  <Risk t={t.risk} />
+  <Questions t={t.faq} />
+</main>
+
+<footer class="bg-ink text-wool">
+  <div class="mx-auto max-w-[84rem] px-5 pt-24 md:px-10 lg:pt-32">
+    <div data-reveal="rise" class="grid gap-8 lg:grid-cols-2 lg:gap-16">
+      <h2 class="display text-4xl md:text-6xl">{t.cta.title}</h2>
+      <div>
+        <p class="max-w-[34rem] text-lg md:text-xl">{t.cta.text}</p>
+        <a href={APP_URL} class:list={[buttonStyles("accent"), "mt-8"]}>{t.nav.openAccount}</a>
+      </div>
+    </div>
+    <p class="mt-20 border-t border-wool/25 py-8 text-sm">{t.footer.demo}</p>
+  </div>
+</footer>
+
+<script>
+  import { revealOnScroll } from "../lib/scroll";
+  revealOnScroll();
+</script>

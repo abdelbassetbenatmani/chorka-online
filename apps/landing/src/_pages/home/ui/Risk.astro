@@ -1,0 +1,47 @@
+---
+import DecreasingIcon from "pixelarticons/svg/chart-column-decreasing-sharp.svg";
+import HourglassIcon from "pixelarticons/svg/hourglass-sharp.svg";
+import SpreadIcon from "pixelarticons/svg/git-branch-sharp.svg";
+import type { Content } from "../config/content";
+import { average, exampleYear, FIRST_SEED } from "../config/example-year";
+import { monthRug } from "../lib/rug";
+import Woven from "./Woven.astro";
+
+interface Props {
+  t: Content["risk"];
+}
+const { t } = Astro.props;
+
+const worst = exampleYear(FIRST_SEED).sort((a, b) => average(a) - average(b))[0]!;
+const lost = worst.filter((result) => result < 0).length;
+
+const points = [
+  { icon: DecreasingIcon, ...t.points.loss },
+  { icon: SpreadIcon, ...t.points.spread },
+  { icon: HourglassIcon, ...t.points.time },
+];
+---
+
+<section class="overflow-hidden bg-madder text-white">
+  <div class="mx-auto max-w-[84rem] px-5 py-24 md:px-10 lg:py-32">
+    <div data-reveal="rise">
+      <h2 class="display text-[clamp(2.75rem,1.5rem+6vw,7rem)]">{t.title}</h2>
+      <p class="mt-5 max-w-[34rem] text-lg md:text-xl">{t.text}</p>
+    </div>
+    <div class="mt-12" data-reveal="weave">
+      <Woven rug={monthRug(worst)} class="w-full" />
+    </div>
+    <p class="mt-4 font-semibold">{t.example.replace("{lost}", String(lost))}</p>
+    <ul class="mt-14 grid gap-10 md:grid-cols-3 lg:gap-14">
+      {
+        points.map(({ icon: Icon, title, text }) => (
+          <li>
+            <Icon width={40} height={40} aria-hidden="true" />
+            <h3 class="mt-4 text-xl font-semibold">{title}</h3>
+            <p class="mt-2">{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
