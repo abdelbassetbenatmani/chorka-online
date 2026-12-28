@@ -1,7 +1,5 @@
+import { API_URL } from "@chorka/auth/config";
 import { portfolioSchema, type Portfolio } from "@chorka/contracts";
-
-// shortcut: fixed local URL, move it to an environment variable before deploying
-const API_URL = "http://localhost:4000";
 
 /** Returns null when the API cannot be reached. */
 export async function getPortfolio(): Promise<Portfolio | null> {

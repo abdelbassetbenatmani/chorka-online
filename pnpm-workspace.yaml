@@ -2,14 +2,21 @@ packages:
   - "apps/*"
   - "packages/*"
 
+# esbuild works without its install script, so no package runs code at install time.
+allowBuilds:
+  esbuild: false
+
 # One version for the whole repo. Use it in a package.json with "catalog:".
 catalog:
+  "@phosphor-icons/react": ^2.1.10
   "@tailwindcss/postcss": ^4.3.5
   "@types/node": ^24.0.0
   "@types/react": ^19.3.4
+  better-auth: ^1.7.32
   next: ^16.5.3
   react: ^19.3.1
   react-dom: ^19.3.1
+  recharts: 3.8.0
   tailwindcss: ^4.3.5
   # The NestJS CLI and @astrojs/check do not support TypeScript 7 yet.
   typescript: ~6.0.2

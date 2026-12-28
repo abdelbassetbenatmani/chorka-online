@@ -7,7 +7,11 @@
     "dev": "nest start --watch --preserveWatchOutput",
     "build": "nest build",
     "start": "node dist/main.js",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "auth:create-admin": "pnpm dlx auth@^1.7.32 create-admin --config src/modules/auth/auth.ts"
   },
   "dependencies": {
     "@chorka/contracts": "workspace:*",
@@ -15,6 +19,10 @@
     "@nestjs/common": "^12.7.6",
     "@nestjs/core": "^12.7.6",
     "@nestjs/platform-express": "^12.7.6",
+    "@thallesp/nestjs-better-auth": "^2.8.1",
+    "better-auth": "catalog:",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2"
   },
@@ -22,6 +30,9 @@
     "@chorka/tsconfig": "workspace:*",
     "@nestjs/cli": "^12.1.0",
     "@types/node": "catalog:",
-    "typescript": "catalog:"
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "catalog:",
+    "vitest": "^5.1.2"
   }
 }

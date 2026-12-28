@@ -1,6 +1,6 @@
 ---
-import { buttonStyles } from "@chorka/ui/button";
-import { APP_URL } from "@/shared/config";
+import { SIGN_UP_URL } from "@/shared/config";
+import { buttonStyles } from "@/shared/ui";
 import { LOCALES, type Locale } from "@/shared/i18n";
 import { CONTENT } from "../config/content";
 import Header from "./Header.astro";
@@ -46,7 +46,7 @@ const t = CONTENT[locale];
       <h2 class="display text-4xl md:text-6xl">{t.cta.title}</h2>
       <div>
         <p class="max-w-[34rem] text-lg md:text-xl">{t.cta.text}</p>
-        <a href={APP_URL} class:list={[buttonStyles("accent"), "mt-8"]}>{t.nav.openAccount}</a>
+        <a href={SIGN_UP_URL} class:list={[buttonStyles("accent"), "mt-8"]}>{t.nav.openAccount}</a>
       </div>
     </div>
     <p class="mt-20 border-t border-wool/25 py-8 text-sm">{t.footer.demo}</p>

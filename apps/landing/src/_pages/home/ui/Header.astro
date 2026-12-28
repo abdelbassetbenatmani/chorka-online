@@ -1,12 +1,12 @@
 ---
-import { buttonStyles } from "@chorka/ui/button";
+import { Mark } from "@chorka/ui/components/mark";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import CloseIcon from "pixelarticons/svg/close.svg";
 import MenuIcon from "pixelarticons/svg/menu.svg";
-import { APP_URL } from "@/shared/config";
+import { SIGN_UP_URL } from "@/shared/config";
+import { buttonStyles } from "@/shared/ui";
 import { LOCALE_CODES, LOCALES, type Locale } from "@/shared/i18n";
 import type { Content } from "../config/content";
-import Mark from "./Mark.astro";
 
 interface Props {
   locale: Locale;
@@ -56,7 +56,7 @@ const short = { ar: "ع", fr: "Fr", en: "En" };
         ))
       }
     </nav>
-    <a href={APP_URL} class:list={[buttonStyles(), "max-sm:hidden"]}>{t.openAccount}</a>
+    <a href={SIGN_UP_URL} class:list={[buttonStyles(), "max-sm:hidden"]}>{t.openAccount}</a>
     <button
       type="button"
       popovertarget="menu"
@@ -66,7 +66,7 @@ const short = { ar: "ع", fr: "Fr", en: "En" };
       <MenuIcon width={28} height={28} aria-hidden="true" />
     </button>
   </div>
-  <div class="strip" aria-hidden="true"></div>
+  <div class="strip woven-edge" aria-hidden="true"></div>
 </header>
 
 <div id="menu" popover class="menu bg-ink text-wool">
@@ -104,7 +104,7 @@ const short = { ar: "ع", fr: "Fr", en: "En" };
         ))
       }
     </nav>
-    <a href={APP_URL} class:list={[buttonStyles("accent"), "mt-auto"]}>{t.openAccount}</a>
+    <a href={SIGN_UP_URL} class:list={[buttonStyles("accent"), "mt-auto"]}>{t.openAccount}</a>
   </div>
 </div>
 
@@ -124,9 +124,6 @@ const short = { ar: "ع", fr: "Fr", en: "En" };
 
   /* Woven edge: it grows with the reading position and stays visible when the bar hides. */
   .strip {
-    height: 8px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 4' shape-rendering='crispEdges'%3E%3Cpath fill='%231c1613' d='M0 0h8v4H0z'/%3E%3Cpath fill='%23f2a71b' d='M0 3h1v1H0zM1 2h1v1H1zM2 1h1v1H2zM3 0h2v1H3zM5 1h1v1H5zM6 2h1v1H6zM7 3h1v1H7z'/%3E%3C/svg%3E")
-      0 0 / 16px 8px;
     clip-path: inset(0 calc(100% - var(--page, 0) * 100%) 0 0);
   }
   :global([dir="rtl"]) .strip {
