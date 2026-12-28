@@ -10,6 +10,8 @@
     "build": "turbo run build",
     "test": "turbo run test",
     "check-types": "turbo run check-types",
+    "db:generate": "pnpm --filter api db:generate",
+    "db:migrate": "turbo run db:migrate",
     "lint": "oxlint",
     "format": "prettier --write ."
   },

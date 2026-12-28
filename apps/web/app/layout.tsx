@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
+import { IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import "@/_app/styles/globals.css";
 
-export const metadata: Metadata = { title: "Chorka" };
+// theme.css of @chorka/ui reads these two variables.
+const sans = IBM_Plex_Sans({ subsets: ["latin"], variable: "--font-sans" });
+const heading = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-heading",
+});
+
+export const metadata: Metadata = {
+  title: { default: "Chorka", template: "%s | Chorka" },
+};
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="fr" className={`${sans.variable} ${heading.variable}`}>
       <body>{children}</body>
     </html>
   );

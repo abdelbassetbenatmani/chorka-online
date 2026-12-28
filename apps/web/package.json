@@ -10,12 +10,15 @@
     "check-types": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@chorka/auth": "workspace:*",
     "@chorka/contracts": "workspace:*",
     "@chorka/core": "workspace:*",
     "@chorka/ui": "workspace:*",
+    "@phosphor-icons/react": "catalog:",
     "next": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "recharts": "catalog:"
   },
   "devDependencies": {
     "@chorka/tsconfig": "workspace:*",

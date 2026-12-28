@@ -1,0 +1,151 @@
+/* For apps that use the shadcn components (web and admin). */
+@import "./styles.css";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Apps do not scan node_modules, so point Tailwind at this package's classes. */
+@source "./components";
+@source "./lib";
+
+/* Keep the field's own color and border when the browser fills it in. */
+input:autofill {
+  transition: background-color 0s 600000s;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+/* Our colors under shadcn's names. */
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-paper);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-paper);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-indigo);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-raised);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-raised);
+  --muted-foreground: var(--color-ink-soft);
+  --accent: var(--color-raised);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-madder);
+  --border: var(--color-line);
+  --input: #8c857d; /* 3.6:1 on white, so the edge of a field is easy to see */
+  --ring: var(--color-indigo);
+  /* The meaning of money. Always write + or - too: pine and madder look alike to some people. */
+  --money: var(--color-saffron); /* too light for text */
+  --profit: var(--color-pine);
+  --loss: var(--color-madder);
+  /* Checked for color blindness in this order. No green or red: those mean profit and loss. */
+  --chart-1: #4a5fc1;
+  --chart-2: #3a9ec2;
+  --chart-3: #a8447f;
+  --chart-4: #6b93e0;
+  --chart-5: #7a3f96;
+  --radius: 0.625rem;
+  --sidebar: #faf9f7;
+  --sidebar-foreground: var(--color-ink);
+  --sidebar-primary: var(--color-indigo);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8eaf4;
+  --sidebar-accent-foreground: var(--color-indigo);
+  --sidebar-border: var(--color-line);
+  --sidebar-ring: var(--color-indigo);
+}
+
+/* There is no dark theme yet, but the menus use these colors. */
+.dark {
+  --background: var(--color-ink);
+  --foreground: var(--color-wool);
+  --card: #2a2320;
+  --card-foreground: var(--color-wool);
+  --popover: #2a2320;
+  --popover-foreground: var(--color-wool);
+  --primary: #aab6f5;
+  --primary-foreground: var(--color-ink);
+  --secondary: #3d3530;
+  --secondary-foreground: var(--color-wool);
+  --muted: #3d3530;
+  --muted-foreground: #b8aea6;
+  --accent: #3d3530;
+  --accent-foreground: var(--color-wool);
+  --destructive: #f0806f;
+  --border: rgb(255 255 255 / 0.12);
+  --input: rgb(255 255 255 / 0.2);
+  --ring: #aab6f5;
+  --profit: #5fc293;
+  --loss: #f0806f;
+  --chart-1: #5568d0;
+  --chart-2: #3ba2c6;
+  --chart-3: #b84c8a;
+  --chart-4: #6b93e0;
+  --chart-5: #9850b4;
+  --sidebar: #2a2320;
+  --sidebar-foreground: var(--color-wool);
+  --sidebar-primary: #aab6f5;
+  --sidebar-primary-foreground: var(--color-ink);
+  --sidebar-accent: #3d3530;
+  --sidebar-accent-foreground: var(--color-wool);
+  --sidebar-border: rgb(255 255 255 / 0.12);
+  --sidebar-ring: #aab6f5;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-money: var(--money);
+  --color-profit: var(--profit);
+  --color-loss: var(--loss);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}

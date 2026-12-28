@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-/* Apps do not scan node_modules, so point Tailwind at this package's classes. */
-@source "./";
+/* The only component the landing page uses. The others are in theme.css. */
+@source "./components/mark.tsx";
 
 /* Dyes of an Algerian rug. Each one keeps a single meaning in every app. */
 @theme static {
@@ -13,6 +13,7 @@
   --color-ink-soft: #57504b;
   --color-wool: #f4efe6; /* light text on dark grounds */
 
+  --color-indigo: #2f3e8f; /* what you can click; never on saffron */
   --color-saffron: #f2a71b; /* your money */
   --color-pine: #17714a; /* profit */
   --color-madder: #b32d1c; /* loss */
@@ -43,4 +44,11 @@
     var(--s) calc(100% - 2 * var(--s)),
     0 calc(100% - 2 * var(--s))
   );
+}
+
+/* A band of woven zigzag, for the edge of a header. */
+@utility woven-edge {
+  height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 4' shape-rendering='crispEdges'%3E%3Cpath fill='%231c1613' d='M0 0h8v4H0z'/%3E%3Cpath fill='%23f2a71b' d='M0 3h1v1H0zM1 2h1v1H1zM2 1h1v1H2zM3 0h2v1H3zM5 1h1v1H5zM6 2h1v1H6zM7 3h1v1H7z'/%3E%3C/svg%3E")
+    0 0 / 16px 8px;
 }

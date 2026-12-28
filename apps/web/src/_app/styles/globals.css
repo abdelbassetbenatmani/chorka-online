@@ -1,1 +1,2 @@
-@import "@chorka/ui/styles.css";
+@import "@chorka/ui/theme.css";
+@import "@chorka/auth/styles.css";
