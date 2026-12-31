@@ -12,7 +12,9 @@
   "dependencies": {
     "@chorka/auth": "workspace:*",
     "@chorka/core": "workspace:*",
+    "@chorka/shell": "workspace:*",
     "@chorka/ui": "workspace:*",
+    "@phosphor-icons/react": "catalog:",
     "next": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"

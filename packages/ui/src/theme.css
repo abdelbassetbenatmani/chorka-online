@@ -16,6 +16,7 @@ input:autofill {
 
 /* Our colors under shadcn's names. */
 :root {
+  color-scheme: light;
   --background: var(--color-paper);
   --foreground: var(--color-ink);
   --card: var(--color-paper);
@@ -55,8 +56,9 @@ input:autofill {
   --sidebar-ring: var(--color-indigo);
 }
 
-/* There is no dark theme yet, but the menus use these colors. */
+/* The dark theme. Menus use it in the light theme too. */
 .dark {
+  color-scheme: dark;
   --background: var(--color-ink);
   --foreground: var(--color-wool);
   --card: #2a2320;
@@ -73,7 +75,7 @@ input:autofill {
   --accent-foreground: var(--color-wool);
   --destructive: #f0806f;
   --border: rgb(255 255 255 / 0.12);
-  --input: rgb(255 255 255 / 0.2);
+  --input: rgb(255 255 255 / 0.4); /* 3:1 on ink, for the edge of a field */
   --ring: #aab6f5;
   --profit: #5fc293;
   --loss: #f0806f;

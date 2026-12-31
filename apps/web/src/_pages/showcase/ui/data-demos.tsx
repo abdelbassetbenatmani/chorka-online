@@ -36,6 +36,7 @@ import {
   ItemTitle,
 } from "@chorka/ui/components/item";
 import { Kbd, KbdGroup } from "@chorka/ui/components/kbd";
+import { Stat, StatList } from "@chorka/ui/components/stat";
 import {
   Table,
   TableBody,
@@ -70,6 +71,18 @@ const STORES = [
 export function DataDemos() {
   return (
     <>
+      <Demo name="stat" wide>
+        <div className="w-full">
+          <StatList>
+            <Stat label="Investi" value="50 000 DA" />
+            <Stat
+              label="Résultat du mois"
+              value={<span className="text-profit">+1 200 DA</span>}
+              hint="Novembre"
+            />
+          </StatList>
+        </div>
+      </Demo>
       <Demo name="card">
         <Card className="w-full">
           <CardHeader>
