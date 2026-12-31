@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { Logo } from "@/shared/ui";
-import { StoresRug } from "./stores-rug";
+import { Logo, StoresRug } from "@/shared/ui";
 
 export function AuthLayout({ children }: { children: ReactNode }) {
   return (
@@ -9,8 +8,13 @@ export function AuthLayout({ children }: { children: ReactNode }) {
         <Logo />
         <main className="m-auto w-full max-w-96 pt-12 text-sm">{children}</main>
       </div>
-      <aside className="flex flex-col items-center justify-center gap-10 bg-ink p-10 text-wool max-lg:hidden">
-        <StoresRug />
+      <aside className="flex flex-col items-center justify-center gap-10 bg-ink p-10 text-wool max-lg:hidden dark:border-s">
+        <StoresRug
+          columns={4}
+          rows={6}
+          invested
+          className="h-[min(60dvh,36rem)]"
+        />
         <p className="max-w-96 text-center text-lg text-balance">
           Votre argent est réparti sur toutes les boutiques. Vous partagez le
           profit, et aussi la perte.

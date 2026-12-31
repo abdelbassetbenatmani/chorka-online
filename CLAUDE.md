@@ -33,10 +33,12 @@ Every new investor can have a free 30-minute consultation before investing.
 - `landing`: full page in Arabic, French and English.
 - Auth in `api` (steps 1 and 2 of section 7): Neon `dev` branch connected, tables created, sign-up, email confirmation, login, password reset and roles.
 - `web/showcase`: every shadcn component on one page. The user is choosing from it before more pages are built.
-- `web` (step 3 of section 7): sign up, log in, log out, reset password, and a private dashboard that is still empty.
-- `admin` (step 4 of section 7): log in, log out, admins only. Its only page is still the small table of levels.
+- `web` (step 3 of section 7): sign up, log in, log out, reset password, and a private dashboard.
+- `admin` (step 4 of section 7): log in, log out, admins only.
+- The frame of `web` and `admin`: menu, header, phone menu, light and dark theme, 404 pages. Pages that are not built show "Bientôt disponible". The numbers on both home pages are placeholders until deposits exist.
+- Backend plan written in `docs/backend-plan.md` (**Proposed**): all tables, endpoints, rules and questions. Read it before any work in `api`, and update it when a table or a route changes.
 
-**Next:** stores, step 2 of the build order in section 6. Discuss the plan first.
+**Next:** stores, step 1 of that plan. Wait for the user's OK first.
 
 ## 3. Working with the user
 
@@ -61,6 +63,7 @@ Every new investor can have a free 30-minute consultation before investing.
 | `packages/contracts` | Zod schemas shared by `api` and the apps    | -    |
 | `packages/ui`        | shadcn/ui components, logo and colors       | -    |
 | `packages/auth`      | Login code shared by `web` and `admin`      | -    |
+| `packages/shell`     | Menu, header and theme of `web` and `admin` | -    |
 | `packages/tsconfig`  | Shared TypeScript settings                  | -    |
 
 Commands, from the root: `pnpm dev`, `pnpm build`, `pnpm test`, `pnpm check-types`, `pnpm lint`, `pnpm format`.
@@ -72,7 +75,7 @@ Before saying a change is done, run build, check-types, test, lint and `pnpm pre
 ### Rules
 
 - Apps never import from other apps. Shared code goes in `packages/`, and only when two projects really use it.
-- `core` and `contracts` are compiled to `dist`. `ui` and `auth` are used directly as TypeScript source: an app that uses them needs `transpilePackages` in `next.config.ts` and their CSS file in `globals.css`.
+- `core` and `contracts` are compiled to `dist`. `ui`, `auth` and `shell` are used directly as TypeScript source: an app that uses them needs `transpilePackages` in `next.config.ts` and their CSS file in `globals.css`.
 - Versions shared by several projects go in the `catalog:` of `pnpm-workspace.yaml`.
 - Keep TypeScript on 6.0: the NestJS CLI and `@astrojs/check` did not support 7 when this was set up.
 - **Money is a whole number of centimes** (1 DZD = 100). Never use decimals for money.
@@ -85,6 +88,12 @@ Before saying a change is done, run build, check-types, test, lint and `pnpm pre
 - The underscore avoids a clash with the frameworks' own `app/` and `pages/` folders, which hold routes only.
 - Keep code in its page first. Add `features` or `entities` only when several pages share it. Do not use `widgets`.
 - `api` uses NestJS modules instead: `src/modules/<name>`.
+
+### Add a page to `web` or `admin`
+
+1. Create the slice in `src/_pages/<name>`, and start it with `PageHeading` from `@chorka/shell`.
+2. Add the route `app/(private)/<name>/page.tsx`. It replaces the "Bientôt disponible" page, which comes from `app/(private)/[section]`.
+3. Remove `soon` from its line in `src/shared/config/navigation.tsx`.
 
 ## 5. Technology
 
@@ -109,6 +118,12 @@ Before saying a change is done, run build, check-types, test, lint and `pnpm pre
 - Saffron is too light for text. Use it for shapes, or with ink text on it.
 - Never put indigo on saffron, or in big areas side by side: it looks like Algérie Poste. That is why `landing` keeps black buttons.
 - Charts use `chart-1` to `chart-5` in this order. They have no green or red.
+
+**Light and dark theme**, in `packages/shell`:
+
+- `ThemeScript` and `ThemeMenu`, with no library. The choice (light, dark, or same as the device) is saved in the browser. Each site has its own.
+- Use color tokens (`bg-card`, `text-muted-foreground`), never fixed colors, so a page works in both themes. Check every page in both, and at 320px wide.
+- Show key numbers with `StatList` and `Stat` from `@chorka/ui/components/stat`.
 
 **Design:** the idea is an Algerian woven rug where the pattern is the data. The user rejected a first design that looked "vibe coded", so avoid gradients, glows, emoji and generic layouts. Do not put the giant "Chorka" name back in the footer.
 
@@ -136,7 +151,9 @@ V1 list (**Proposed**):
 - **Proposed:** the fee is 20% of profit, and nothing in a losing month. It is already in `core` and shown on the landing page.
 - **Proposed:** monthly profit is added to the investor's balance. The withdrawal wait is counted separately for each deposit.
 
-### Build order (Proposed)
+### Build order
+
+**Decided:** one feature at a time, not the whole backend first. For each one: rules in `core`, schemas in `contracts`, tables and endpoints with tests in `api`, Swagger docs, then the pages in `admin` and `web`.
 
 1. Auth
 2. Stores
@@ -180,7 +197,7 @@ It also holds `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `RESEND_API_KEY` and `EMA
 4. Done: `admin` login page. The login code moved from `web` to `packages/auth`.
 5. Done in `api`: no login gives 401, an investor on an admin route gives 403, an admin gets in.
 
-**Monorepo lessons given:** env variables and the Turborepo cache; database tasks from the root, uncached; why the database code stays in `api` and is not a package; one `packages/ui` for several apps; `better-auth` in the catalog; when to create a package (`packages/auth`) and its `exports`.
+**Monorepo lessons given:** env variables and the Turborepo cache; database tasks from the root, uncached; why the database code stays in `api` and is not a package; one `packages/ui` for several apps; `better-auth` in the catalog; when to create a package (`packages/auth`) and its `exports`; a package that uses other packages (`shell` → `auth` → `ui`).
 
 **Online:** all apps must share one domain (`app.chorka.online`, `api.chorka.online`), or the login cookie will not work between them.
 
@@ -206,3 +223,4 @@ Use an existing platform, not custom-built stores: **WooCommerce**, because it c
 4. Do the 24 stores already exist, and on which platform? If not, change the "24" on the landing page before launch.
 5. Which phone, WhatsApp or email is used to book the consultation?
 6. A native speaker still needs to check the Arabic and French texts.
+7. Is all the profit for the investors, or does Chorka own a part of the stores? More questions in `docs/backend-plan.md`, section 6.

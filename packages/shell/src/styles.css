@@ -1,0 +1,2 @@
+/* Apps do not scan node_modules, so point Tailwind at this package's classes. */
+@source "./";
